@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n \\geq 1",
+      "id": "size",
+      "lean_fragment": "1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "greater than",
+      "id": "strict",
+      "lean_fragment": "(n : ℝ) < L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^2+1",
+      "id": "count",
+      "lean_fragment": "Fin (n ^ 2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "impossible to cover",
+      "id": "cover",
+      "lean_fragment": "¬ cover37327",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unit squares",
+      "id": "tiles",
+      "lean_fragment": "c i ^ 2 + s i ^ 2 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-267f87957d1dc8218490c0105b899327077dd129",
+  "reading": {
+    "en": {
+      "contribution": "Can one additional tile ever increase the side length beyond that of a square grid?",
+      "credit": "Martin Erickson posted this conjecture in Open Problem Garden. The author field is blank. Soifer posed the minimum covering problem. Xu and Zhao identify the remaining range starting at five.",
+      "motivation": "Area alone rules out the original number of tiles. Rotating the extra tile and all the others makes the next case harder.",
+      "statement": "For every integer $n\\ge 1$ and real $L>n$, is it impossible to cover a square of side $L$ with $n^2+1$ unit squares?",
+      "title": "One extra unit square and a larger square"
+    },
+    "zh": {
+      "contribution": "在方格铺法的块数上加一块，能否通过重新摆放增大所覆盖的边长？",
+      "credit": "Martin Erickson 在 Open Problem Garden 发布此猜想，页面未填写提出者。Soifer 提出最少覆盖块数问题。Xu 和 Zhao 指出一般问题从五阶起仍待解决。",
+      "motivation": "面积已经排除了原来的块数。多给一块并允许所有块旋转后，面积条件就不足以判定。",
+      "statement": "对每个整数 $n\\ge 1$ 和实数 $L>n$，是否都无法用 $n^2+1$ 个单位正方形盖住整个边长为 $L$ 的正方形？",
+      "title": "多一块单位正方形能否盖住更大的正方形"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-232551-51B2-OneExtraUnitSquareCoveringConjecture",
+  "review_scope": {
+    "boundary_cases": "Side length strictly exceeds the integer. All four sides of each square are included.",
+    "correspondence": {
+      "conclusion": "The target rules out every choice of the centers and directions for exactly one tile more than the grid count.",
+      "correspondence": "The conjecture includes arbitrary rotations, a strict increase of side and full coverage. At equality of side a grid would suffice.",
+      "definitions": "Translate and rotate the target to the box from zero to L in each coordinate. The two projection directions are orthogonal unit vectors. Each absolute projection from the center must be at most one half.",
+      "hypotheses": "Use closed unit squares with independent rotations and translations. Overlaps and protrusions are allowed. The entire closed target must be covered.",
+      "reviewer": "site-review-woYs-rXK10t6HsbbSZul6pmOIuzJq9h0Km2SZVBujI4",
+      "scope": "All positive integers. The cases up to four do not settle larger orders.",
+      "source_statement": "For every integer $n\\ge 1$ and real $L>n$, is it impossible to cover a square of side $L$ with $n^2+1$ unit squares?"
+    },
+    "dependencies": "Real arithmetic, natural order, absolute value and finite indices.",
+    "domains": "Finite indexed families of closed squares in the real Euclidean plane.",
+    "nonvacuity": "A grid with n plus one rows and n plus one columns covers a strictly larger square.",
+    "preparer": "site-publication-267f87957d1dc8218490c0105b899327077dd129",
+    "reviewer": "site-review-woYs-rXK10t6HsbbSZul6pmOIuzJq9h0Km2SZVBujI4",
+    "source_sha256": "9a5b295343ece8746befda00cc52f1affcd81124ab7a7d38f9786e32f6cb1a83",
+    "target_digest": "5185944ee18c88531e6b728ef2fa71934c7f2da3e18da79ba94eafcbba81454f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martin Erickson (entry contributor)"
+    ],
+    "locator": "Open Problem Garden, node 37327, Conjecture",
+    "path": "README.md",
+    "prior_credit": "Martin Erickson posted this conjecture in Open Problem Garden. The author field is blank. Soifer posed the minimum covering problem. Xu and Zhao identify the remaining range starting at five.",
+    "revision": "267f87957d1dc8218490c0105b899327077dd129",
+    "sha256": "9a5b295343ece8746befda00cc52f1affcd81124ab7a7d38f9786e32f6cb1a83"
+  },
+  "source_digest": "9a5b295343ece8746befda00cc52f1affcd81124ab7a7d38f9786e32f6cb1a83",
+  "sources": {
+    "README.md": {
+      "sha256": "9a5b295343ece8746befda00cc52f1affcd81124ab7a7d38f9786e32f6cb1a83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\n\ndef insideUnit37327 (a b c s x y : ℝ) : Prop :=\n  |c * (x - a) + s * (y - b)| ≤ 1 / 2 ∧\n  |c * (y - b) - s * (x - a)| ≤ 1 / 2\n\ndef cover37327 (m : ℕ) (L : ℝ) (a b c s : Fin m → ℝ) : Prop :=\n  (∀ i, c i ^ 2 + s i ^ 2 = 1) ∧\n  ∀ x y : ℝ, 0 ≤ x → x ≤ L → 0 ≤ y → y ≤ L →\n    ∃ i : Fin m, insideUnit37327 (a i) (b i) (c i) (s i) x y\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (L : ℝ), (n : ℝ) < L →\n    ∀ a b c s : Fin (n ^ 2 + 1) → ℝ, ¬ cover37327 (n ^ 2 + 1) L a b c s",
+    "state": "preparing",
+    "target_digest": "5185944ee18c88531e6b728ef2fa71934c7f2da3e18da79ba94eafcbba81454f"
+  },
+  "target_id": "proposition"
+}
