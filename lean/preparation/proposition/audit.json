@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At side exactly n the grid covers, so the strict inequality is essential.",
+      "clause": "size",
+      "conclusion": "The order ranges over positive integers starting at one.",
+      "definitions": "The two rotated coordinate projections have absolute value at most one half. The order ranges over positive integers starting at one.",
+      "dependencies": "The known exclusions up to order four in the cited literature leave the general assertion open.",
+      "hypotheses": "Tiles can project outside the target and overlap. The unit direction fixes both perpendicular axes.",
+      "nonvacuity": "Aligned poses with cosine one and sine zero exist at every order.",
+      "quantifiers": "Every positive order, every larger side and all poses of the indicated number of tiles are tested.",
+      "scope_and_credit": "The node records the conjecture without a named author. The order ranges over positive integers starting at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side exactly n the grid covers, so the strict inequality is essential.",
+      "clause": "strict",
+      "conclusion": "The side length exceeds the chosen order strictly.",
+      "definitions": "The two rotated coordinate projections have absolute value at most one half. The side length exceeds the chosen order strictly.",
+      "dependencies": "The known exclusions up to order four in the cited literature leave the general assertion open.",
+      "hypotheses": "Tiles can project outside the target and overlap. The unit direction fixes both perpendicular axes.",
+      "nonvacuity": "Aligned poses with cosine one and sine zero exist at every order.",
+      "quantifiers": "Every positive order, every larger side and all poses of the indicated number of tiles are tested.",
+      "scope_and_credit": "The node records the conjecture without a named author. The side length exceeds the chosen order strictly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side exactly n the grid covers, so the strict inequality is essential.",
+      "clause": "count",
+      "conclusion": "The finite index type has one more tile than the square grid.",
+      "definitions": "The two rotated coordinate projections have absolute value at most one half. The finite index type has one more tile than the square grid.",
+      "dependencies": "The known exclusions up to order four in the cited literature leave the general assertion open.",
+      "hypotheses": "Tiles can project outside the target and overlap. The unit direction fixes both perpendicular axes.",
+      "nonvacuity": "Aligned poses with cosine one and sine zero exist at every order.",
+      "quantifiers": "Every positive order, every larger side and all poses of the indicated number of tiles are tested.",
+      "scope_and_credit": "The node records the conjecture without a named author. The finite index type has one more tile than the square grid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side exactly n the grid covers, so the strict inequality is essential.",
+      "clause": "cover",
+      "conclusion": "No placement can cover all points of the closed target.",
+      "definitions": "The two rotated coordinate projections have absolute value at most one half. No placement can cover all points of the closed target.",
+      "dependencies": "The known exclusions up to order four in the cited literature leave the general assertion open.",
+      "hypotheses": "Tiles can project outside the target and overlap. The unit direction fixes both perpendicular axes.",
+      "nonvacuity": "Aligned poses with cosine one and sine zero exist at every order.",
+      "quantifiers": "Every positive order, every larger side and all poses of the indicated number of tiles are tested.",
+      "scope_and_credit": "The node records the conjecture without a named author. No placement can cover all points of the closed target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side exactly n the grid covers, so the strict inequality is essential.",
+      "clause": "tiles",
+      "conclusion": "Each pair of direction coordinates has squared norm one.",
+      "definitions": "The two rotated coordinate projections have absolute value at most one half. Each pair of direction coordinates has squared norm one.",
+      "dependencies": "The known exclusions up to order four in the cited literature leave the general assertion open.",
+      "hypotheses": "Tiles can project outside the target and overlap. The unit direction fixes both perpendicular axes.",
+      "nonvacuity": "Aligned poses with cosine one and sine zero exist at every order.",
+      "quantifiers": "Every positive order, every larger side and all poses of the indicated number of tiles are tested.",
+      "scope_and_credit": "The node records the conjecture without a named author. Each pair of direction coordinates has squared norm one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edc95b5b6a104cc4d9d7196eea535a79f55a00986292bd5a03abdb82da8ef0e3",
+  "repository": "lean4human/L4H-20261216-232551-51B2-OneExtraUnitSquareCoveringConjecture",
+  "reviewer_operation": "site-review-woYs-rXK10t6HsbbSZul6pmOIuzJq9h0Km2SZVBujI4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every positive order, every larger side and all poses of the indicated number of tiles are tested. The known exclusions up to order four in the cited literature leave the general assertion open. At side exactly n the grid covers, so the strict inequality is essential.",
+  "source_digest": "9a5b295343ece8746befda00cc52f1affcd81124ab7a7d38f9786e32f6cb1a83",
+  "target_id": "proposition"
+}
